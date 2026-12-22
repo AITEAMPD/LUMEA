@@ -1,0 +1,89 @@
+:root{--accent:#14604f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#ffffff}
+a{color:#222222}a:hover{opacity:0.8}
+.hero{position:relative;height:clamp(600px,min(62vw,calc(100vh - 108px)),1100px);overflow:hidden;background:#9fc7da}
+.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(214,234,241,0.85) 0%,rgba(214,234,241,0.6) 28%,rgba(214,234,241,0) 45%)}
+.herocopy{position:absolute;left:7.5%;top:36%;display:flex;flex-direction:column;gap:20px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.banner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.slot{display:inline-block;border:1px dashed #929292;border-radius:4px;padding:0 6px;margin:2px 0;background:#f7f7f7;color:#6a6a6a;font-size:13px}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;cursor:pointer;list-style:none;font-size:16px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+.plus{font-size:22px;font-weight:400}
+details[open] .plus{transform:rotate(45deg)}
+.mobilebar{display:none}
+@media (max-width:959px){
+.nav{display:none!important}
+.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:743px){
+.hero{height:auto;display:flex;flex-direction:column;background:#eef5f2}
+.heroimg{position:static;height:auto;aspect-ratio:1200/896}
+.scrim{display:none}
+.herocopy{position:static;padding:32px 24px 80px}
+.two,.banner{grid-template-columns:minmax(0,1fr);gap:24px}
+.mobilebar{display:flex}
+}
+/* from the design system stylesheet: header nav sizing */
+.nav{height:80px;align-items:center}
+.hide-optional [data-optional]{display:none!important}
+
+/* 제품 영상: 왼쪽 영상(세로 3:4), 오른쪽 카피. 좁은 화면에서는 위아래로 */
+#video{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center;max-width:1120px;margin:0 auto;padding:72px 24px 0}
+.video-copy{display:flex;flex-direction:column;gap:16px}
+.video-copy h2{font-family:'Noto Serif KR',Georgia,serif;margin:0;font-size:clamp(36px,5vw,56px);font-weight:600;line-height:1.35;color:#0f3d33}
+.video-copy p{margin:0;font-size:14px;line-height:1.7;color:#6a6a6a}
+.product-video{display:block;justify-self:center;width:min(100%,480px,calc((100vh - 200px) * .75));min-width:min(100%,280px);height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:20px;background:#0b2a24}
+@media (max-width:743px){
+#video{grid-template-columns:minmax(0,1fr);gap:24px}
+.video-copy{text-align:center}
+}
+
+/* ---------- 스크롤 모션 ---------- */
+
+/* ScrollSmoother 사용 시: 헤더·구매 바를 고정하고 그 높이만큼 본문을 비워 둔다 */
+html.smooth{scroll-behavior:auto}
+html.smooth .topbar{position:fixed;top:0;left:0;right:0;z-index:10}
+html.smooth .site-header{position:fixed!important;top:var(--topbar-h)!important;left:0;right:0}
+html.smooth #smooth-content{padding-top:calc(var(--topbar-h) + var(--header-h));padding-bottom:var(--bar-h)}
+html.smooth .mobilebar{position:fixed!important;left:0;right:0}
+
+/* 읽기 진행 막대 */
+.progress{position:absolute;left:0;bottom:0;width:100%;height:2px;background:#bfe3d4;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+
+/* 현재 섹션 메뉴 표시 */
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:currentColor;transform:scaleX(0);transition:transform .3s ease}
+.nav a[aria-current="true"]::after{transform:scaleX(1)}
+
+/* 호버·클릭 반응 */
+a[href="#buy"],a[href="#ingredients"],#buy-button{transition:scale .2s ease,opacity .2s ease}
+article,#worry .four>div{transition:box-shadow .3s ease,border-color .3s ease}
+.six a>span:first-child{transition:scale .35s ease,box-shadow .35s ease}
+summary .plus{transition:transform .25s ease}
+@media (hover:hover){
+a[href="#buy"]:hover,#buy-button:hover{scale:1.03}
+article:hover,#worry .four>div:hover{box-shadow:0 10px 24px rgba(15,61,51,.1);border-color:#b9d3c8}
+.six a:hover>span:first-child{scale:1.05;box-shadow:0 8px 20px rgba(15,61,51,.16)}
+}
+a[href="#buy"]:active,#buy-button:active{scale:.97}
+
+details[open]>p{animation:faq-in .3s ease}
+@keyframes faq-in{from{opacity:0;translate:0 -6px}}
+
+/* 패럴랙스로 확대한 이미지가 틀 밖으로 나가지 않게 */
+.banner>div:first-child{overflow:hidden}
+
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* 메뉴 이동 시 섹션 전체에 테두리가 생기지 않게 (포커스 위치는 유지) */
+[data-jump]:focus{outline:none}
